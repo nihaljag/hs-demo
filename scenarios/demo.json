@@ -1,0 +1,33 @@
+{
+  "name": "Gen5 qualification - live demo",
+  "description": "12 MockNV5 drives in two racks. Four will fail in different ways; two healthy drives see benign lab events (an HVAC temperature bump, a couple of corrected media errors) that must NOT raise alarms.",
+  "tick_minutes": 10,
+  "backfill_hours": 8,
+  "duration_hours": 44,
+  "drives": [
+    {"slot": "rackA-slot01", "serial": "MK5D0001", "test": "endurance",       "in_test_hours": 70,  "age_hours": 900},
+    {"slot": "rackA-slot02", "serial": "MK5D0002", "test": "endurance",       "in_test_hours": 70,  "age_hours": 2100,
+     "fault": {"mode": "nand_degradation", "onset_h": 3, "fail_h": 27, "severity": 1.2},
+     "story": "NAND wear-out: uncorrectable media errors accelerate"},
+    {"slot": "rackA-slot03", "serial": "MK5D0003", "test": "combined_stress", "in_test_hours": 50,  "age_hours": 400},
+    {"slot": "rackA-slot04", "serial": "MK5D0004", "test": "combined_stress", "in_test_hours": 50,  "age_hours": 1500,
+     "fault": {"mode": "thermal_runaway", "onset_h": 9, "fail_h": 33, "severity": 1.1},
+     "story": "Thermal runaway: heatsink detached, temperature climbs and throttles"},
+    {"slot": "rackA-slot05", "serial": "MK5D0005", "test": "power_cycle",     "in_test_hours": 30,  "age_hours": 3000,
+     "events": [{"kind": "hvac_bump", "start_h": 12, "duration_h": 5, "magnitude": 11}],
+     "story": "Healthy, but the rack's HVAC hiccups: +11 C for 5 hours (should NOT alarm)"},
+    {"slot": "rackA-slot06", "serial": "MK5D0006", "test": "retention",       "in_test_hours": 90,  "age_hours": 600},
+    {"slot": "rackB-slot01", "serial": "MK5D0007", "test": "endurance",       "in_test_hours": 120, "age_hours": 5200, "pct_used": 96,
+     "fault": {"mode": "spare_depletion", "onset_h": 6, "fail_h": 38, "severity": 1.0},
+     "story": "Worn-out drive: retires blocks until the spare pool is exhausted"},
+    {"slot": "rackB-slot02", "serial": "MK5D0008", "test": "endurance",       "in_test_hours": 120, "age_hours": 800,
+     "events": [{"kind": "media_blip", "start_h": 18, "duration_h": 3, "magnitude": 0.06}],
+     "story": "Healthy, logs a couple of media errors once (should NOT alarm)"},
+    {"slot": "rackB-slot03", "serial": "MK5D0009", "test": "power_cycle",     "in_test_hours": 40,  "age_hours": 1200,
+     "fault": {"mode": "controller_instability", "onset_h": 14, "fail_h": 40, "severity": 1.2},
+     "story": "Controller firmware hang: resets and command aborts, then gone"},
+    {"slot": "rackB-slot04", "serial": "MK5D0010", "test": "retention",       "in_test_hours": 60,  "age_hours": 250},
+    {"slot": "rackB-slot05", "serial": "MK5D0011", "test": "combined_stress", "in_test_hours": 80,  "age_hours": 2600},
+    {"slot": "rackB-slot06", "serial": "MK5D0012", "test": "endurance",       "in_test_hours": 20,  "age_hours": 50}
+  ]
+}
